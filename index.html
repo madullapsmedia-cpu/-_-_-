@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>මඩුල්ල ප්‍රාදේශීය සභාව - සංචාරක නිවාඩු නිකේතනය</title>
+<style>
+:root{--blue:#0b4f6c;--teal:#12847a;--bg:#eef2f5;--green:#2e9e5b;--orange:#f0a202;--red:#d64541;--txt:#1c2b36;--mut:#6a7a86;--line:#d9e1e7;--wa:#25d366}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Noto Sans Sinhala","Iskoola Pota","Nirmala UI",system-ui,sans-serif;background:var(--bg);color:var(--txt);font-size:15px}
+header{background:linear-gradient(135deg,var(--blue),var(--teal));color:#fff;padding:16px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+h1{font-size:19px;margin:0}h2{font-size:17px;margin:0 0 12px;color:var(--blue)}
+.rates{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+.rate{background:rgba(255,255,255,.15);border-radius:10px;padding:10px;text-align:center;font-size:13px}
+.rate b{display:block;font-size:17px;margin-top:3px}
+main{max-width:1100px;margin:auto;padding:16px}
+.card{background:#fff;border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,.06);padding:16px;margin-bottom:16px}
+.btn{border:0;border-radius:8px;padding:9px 14px;font:inherit;cursor:pointer;background:var(--teal);color:#fff;display:inline-block;text-decoration:none;text-align:center}
+.btn.ghost{background:#fff;color:var(--blue);border:1px solid var(--blue)}
+.btn.danger{background:var(--red)}.btn.light{background:#fff;color:var(--blue)}.btn.wa{background:var(--wa)}
+.btn.sm{padding:5px 9px;font-size:13px}.btn:disabled{opacity:.5;cursor:not-allowed}
+input{font:inherit;padding:9px 10px;border:1px solid var(--line);border-radius:8px;width:100%}
+label{font-size:13px;color:var(--mut);display:block;margin-bottom:4px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.field{margin-bottom:10px}
+.badge{display:inline-block;padding:4px 9px;border-radius:20px;font-size:12px;background:#fff3cd;color:#7a5a00}
+.badge.ok{background:#d7f3e1;color:#1d6b3c}.badge.err{background:#fde0df;color:#9b2321}
+.cal-head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.dow{text-align:center;font-size:13px;color:var(--mut);padding:4px}
+.day{min-height:64px;border-radius:10px;padding:6px;cursor:pointer;color:#fff;border:0;text-align:left;font:inherit;display:flex;flex-direction:column;justify-content:space-between}
+.day.green{background:var(--green)}.day.orange{background:var(--orange);color:#2b1d00}.day.red{background:var(--red)}
+.day.empty{background:transparent;cursor:default}.day.past{opacity:.55}
+.day .n{font-weight:700;font-size:16px}.day .s{font-size:11px}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;margin-top:12px}
+.dot{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:middle}
+.rooms{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.rcard{border:2px solid var(--line);border-radius:12px;padding:10px;background:#fff;transition:.15s}
+.rcard.sel{border-color:var(--teal);box-shadow:0 0 0 3px rgba(18,132,122,.18)}
+.rcard.bk{background:#f4f4f4;opacity:.6}
+.rhead{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-top:8px}
+.tick{margin:0;display:flex;gap:6px;align-items:center;color:var(--txt);font-size:15px;font-weight:600;cursor:pointer}
+.tick input,.sw input{width:20px;height:20px;margin:0}
+.sw{display:flex;align-items:center;gap:6px;font-size:13px;margin-top:8px;color:var(--txt);cursor:pointer}
+.rimg img{width:100%;height:130px;object-fit:cover;border-radius:8px;cursor:pointer;display:block}
+.mini{width:52px!important;height:40px!important;display:inline-block;margin:6px 4px 0 0}
+.noimg{height:130px;border-radius:8px;background:#eef3f6;display:flex;align-items:center;justify-content:center;color:var(--mut);font-size:13px}
+.thumbs{display:flex;gap:6px;overflow-x:auto;margin-top:8px;padding-top:4px}
+.thumbs img{width:64px;height:48px;object-fit:cover;border-radius:6px;cursor:pointer;flex:0 0 auto}
+.thumbwrap{position:relative;flex:0 0 auto;margin-top:4px}
+.thumbwrap button{position:absolute;top:-6px;right:-6px;border-radius:50%;border:0;background:var(--red);color:#fff;width:20px;height:20px;cursor:pointer;font-size:13px;line-height:20px;padding:0}
+.bill{background:#f5f9fb;border-radius:10px;padding:12px;margin-top:12px;font-size:14px;line-height:1.7}
+.bill .tot{font-size:22px;font-weight:700;color:var(--blue)}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{padding:8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:#f2f6f8;color:var(--blue)}.tw{overflow-x:auto}
+tr.pend td{background:#fff8e1}
+.overlay{position:fixed;inset:0;background:rgba(10,25,35,.6);display:none;align-items:center;justify-content:center;padding:14px;z-index:50}
+.overlay.show{display:flex}
+.modal{background:#fff;border-radius:14px;max-width:520px;width:100%;max-height:90vh;overflow:auto;padding:18px;position:relative}
+.x{position:absolute;top:6px;right:12px;border:0;background:none;font-size:26px;cursor:pointer;color:var(--mut)}
+.chip{padding:5px 10px;border-radius:8px;font-size:13px;display:inline-block;margin:3px}
+.chip.a{background:#d7f3e1;color:#1d6b3c}.chip.b{background:#fde0df;color:#9b2321}
+.stat{font-size:18px;font-weight:700;padding:10px;border-radius:10px;text-align:center}
+#busy{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:center;justify-content:center;flex-direction:column;gap:12px;color:#fff;z-index:90}
+#busy.show{display:flex}
+.spin{width:44px;height:44px;border:5px solid #fff;border-top-color:transparent;border-radius:50%;animation:sp .8s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+#toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#1c2b36;color:#fff;padding:10px 16px;border-radius:10px;display:none;z-index:95;max-width:90vw;font-size:14px}
+#toast.show{display:block}.hide{display:none!important}
+@media(max-width:700px){.grid2{grid-template-columns:1fr}.day{min-height:52px}.day .s{display:none}.rates{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+ <div class="top">
+  <div><h1>මඩුල්ල ප්‍රාදේශීය සභාව - සංචාරක නිවාඩු නිකේතනය</h1><small>Madulla Pradeshiya Sabha - Tourist Rest House</small></div>
+  <button class="btn light" id="loginBtn" onclick="toggleAuth()">නිලධාරී පිවිසුම (Admin Login)</button>
+ </div>
+ <div class="rates">
+  <div class="rate">Non-A/C කාමරය<b>Rs. 3,000 / දින</b></div>
+  <div class="rate">A/C කාමරය<b>Rs. 4,000 / දින</b></div>
+  <div class="rate">සම්පූර්ණ බංගලාව (කාමර 8 + මුළුතැන්ගෙය)<b>Rs. 30,000 / දින</b></div>
+ </div>
+</header>
+
+<main>
+ <section class="card">
+  <div class="cal-head">
+   <div class="row"><button class="btn ghost sm" onclick="moveMonth(-1)">◀ පෙර</button><h2 id="monthLabel" style="margin:0 6px"></h2><button class="btn ghost sm" onclick="moveMonth(1)">ඊළඟ ▶</button></div>
+   <div class="row"><span id="syncBadge" class="badge">...</span><button class="btn sm" onclick="refreshAll()">🔄 Refresh Data</button></div>
+  </div>
+  <div class="cal" id="dow"></div>
+  <div class="cal" id="calGrid" style="margin-top:6px"></div>
+  <div class="legend">
+   <span><i class="dot" style="background:var(--green)"></i>සියලු කාමර ඇත (8/8)</span>
+   <span><i class="dot" style="background:var(--orange)"></i>අර්ධ වශයෙන් වෙන්ව (1-7)</span>
+   <span><i class="dot" style="background:var(--red)"></i>සම්පූර්ණයෙන්ම වෙන්ව</span>
+  </div>
+ </section>
+
+ <section class="card">
+  <h2>🛏️ කාමර තෝරා වෙන්කරන්න</h2>
+  <div class="grid2">
+   <div class="field"><label>පැමිණෙන දිනය (Check-in)</label><input type="date" id="fDate" onchange="renderRooms()"></div>
+   <div class="field"><label>දින ගණන (Days)</label><input type="number" id="fDays" min="1" max="60" value="1" oninput="renderRooms()"></div>
+  </div>
+  <div class="rooms" id="roomGrid"></div>
+  <div class="bill" id="billBox"></div>
+  <button class="btn" style="width:100%;margin-top:12px;padding:12px" onclick="proceed()">ඉදිරියට යන්න (Proceed) ↓</button>
+ </section>
+
+ <section class="card hide" id="detailsCard">
+  <h2 id="detTitle">📝 ඔබගේ විස්තර</h2>
+  <div class="grid2">
+   <div class="field"><label>නම (Name) <b style="color:var(--red)">*</b></label><input id="fName"></div>
+   <div class="field"><label>ජා.හැ.අංකය (NIC Number) <b style="color:var(--red)">*</b></label><input id="fNic" placeholder="901234567V"></div>
+   <div class="field"><label>දුරකථන අංකය (Phone) <b style="color:var(--red)">*</b></label><input id="fPhone" placeholder="0771234567"></div>
+   <div class="field"><label>ලිපිනය (Address) <b style="color:var(--red)">*</b></label><input id="fAddr"></div>
+  </div>
+  <button class="btn" id="submitBtn" style="width:100%;margin-top:6px;padding:12px" onclick="submitBooking()"></button>
+  <a id="waLink" class="btn wa hide" target="_blank" rel="noopener" style="width:100%;margin-top:8px"></a>
+ </section>
+
+ <section class="hide" id="adminPanel">
+  <div class="card" style="background:#f7fbfd">
+   <h2>⚙️ පද්ධති සැකසුම් (Google Sheet &amp; WhatsApp Settings)</h2>
+   <div class="field"><label>Google Apps Script Web App URL</label><input id="gsUrl" placeholder="https://script.google.com/macros/s/.../exec"></div>
+   <div class="row"><button class="btn" onclick="saveSync()">Save &amp; Sync</button><button class="btn ghost" onclick="testConn(false)">Test Connection</button><button class="btn ghost" id="openSheetBtn" onclick="openSheet()" disabled>Open Google Sheet</button></div>
+   <div class="field" style="margin-top:12px"><label>නිලධාරියාගේ WhatsApp අංකය (උදා: 94710000000)</label><input id="waNum"></div>
+  </div>
+
+  <div class="card">
+   <h2>🖼️ ඡායාරූප කළමනාකරණය (සම්පූර්ණ බංගලාව + කාමරයකට උපරිම 5)</h2>
+   <div id="photoAdmin"></div>
+  </div>
+
+  <div class="card">
+   <h2>📋 වෙන්කිරීම් (Bookings)</h2>
+   <p id="pendNote" style="margin:0 0 8px;color:var(--mut)"></p>
+   <a id="adminWa" class="btn wa hide" target="_blank" rel="noopener" style="margin-bottom:10px"></a>
+   <div class="tw"><table>
+    <thead><tr><th>ID</th><th>නම</th><th>ජා.හැ.</th><th>දුරකථන</th><th>ලිපිනය</th><th>දිනයන්</th><th>කාමර</th><th>මුදල</th><th>තත්ත්වය</th><th>ක්‍රියා</th></tr></thead>
+    <tbody id="bkBody"></tbody>
+   </table></div>
+  </div>
+ </section>
+</main>
+
+<div class="overlay" id="login"><div class="modal" style="max-width:360px">
+ <button class="x" onclick="closeM('login')">×</button>
+ <h2>නිලධාරී පිවිසුම (Admin Login)</h2>
+ <div class="field"><label>Username</label><input id="lgUser" autocomplete="username"></div>
+ <div class="field"><label>Password</label><input id="lgPass" type="password" autocomplete="current-password" onkeydown="if(event.key==='Enter')doLogin()"></div>
+ <div id="lgErr" style="color:var(--red);font-size:13px;min-height:18px;margin-bottom:6px"></div>
+ <button class="btn" style="width:100%" onclick="doLogin()">පිවිසෙන්න (Login)</button>
+</div></div>
+
+<div class="overlay" id="dayM"><div class="modal"><button class="x" onclick="closeM('dayM')">×</button><div id="dayBody"></div></div></div>
+
+<div class="overlay" id="lb"><div style="text-align:center;max-width:95vw">
+ <img id="lbImg" style="max-width:95vw;max-height:80vh;border-radius:10px">
+ <div id="lbCap" style="color:#fff;margin-top:8px"></div>
+</div></div>
+
+<div id="busy"><div class="spin"></div><div>කරුණාකර රැඳී සිටින්න...</div></div>
+<div id="toast"></div>
+
+<script>
+const ADMIN_USER='admin',ADMIN_PASS='123456';
+const RATE={nonac:3000,ac:4000,full:30000},N=8,MAXPH=5;
+const SI_M=['ජනවාරි','පෙබරවාරි','මාර්තු','අප්‍රේල්','මැයි','ජූනි','ජූලි','අගෝස්තු','සැප්තැම්බර්','ඔක්තෝබර්','නොවැම්බර්','දෙසැම්බර්'];
+const SI_DS=['ඉරි','සඳු','අඟ','බදා','බ්‍රහ','සිකු','සෙන'];
+const SI_DF=['ඉරිදා','සඳුදා','අඟහරුවාදා','බදාදා','බ්‍රහස්පතින්දා','සිකුරාදා','සෙනසුරාදා'];
+const $=id=>document.getElementById(id);
+const pad=n=>String(n).padStart(2,'0');
+const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const pd=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const addD=(s,n)=>{const d=pd(s);d.setDate(d.getDate()+n);return ymd(d)};
+const money=n=>'Rs. '+Number(n||0).toLocaleString('en-US');
+const today=ymd(new Date());
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LS={g(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},s(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}};
+const custNum=p=>{p=String(p||'').replace(/\D/g,'');return p.startsWith('0')?'94'+p.slice(1):p};
+const waUrl=(num,text)=>`https://wa.me/${num}?text=${encodeURIComponent(text)}`;
+const lbl=k=>k==='full'?'සම්පූර්ණ බංගලාව':'කාමරය '+pad(k);
+
+let S={settings:LS.g('mbb_settings',{url:'',wa:'94701415828',sheetUrl:''}),bookings:LS.g('mbb_bookings',[]),photos:LS.g('mbb_photos',{}),month:new Date(),status:'local',sel:{},full:false,admin:false};
+
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),4000)}
+function busy(on){$('busy').classList.toggle('show',on)}
+function closeM(id){$(id).classList.remove('show')}
+function active(){return S.bookings.filter(b=>b.status!=='cancelled')}
+function occ(ds){const s=new Set();for(const b of active()){if(ds>=b.start&&ds<addD(b.start,b.days))b.rooms.forEach(r=>s.add(r.no))}return s}
+function rangeOcc(st,days){const s=new Set();for(let i=0;i<days;i++)occ(addD(st,i)).forEach(x=>s.add(x));return s}
+
+/* ---------- Storage: Google Sheet primary, localStorage fallback ---------- */
+async function gsGet(action){const r=await fetch(S.settings.url+'?action='+action,{cache:'no-store'});const j=await r.json();if(!j.ok)throw new Error();return j}
+async function gsPost(body){const r=await fetch(S.settings.url,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)});const j=await r.json();if(!j.ok)throw new Error();return j}
+function gsSave(body){return S.settings.url?gsPost(body):Promise.resolve()}
+function setStatus(st){S.status=st;const map={sheet:['🟢 Google Sheet Connected','ok'],local:['🟡 Local Mode (localStorage)',''],err:['🔴 Connection Error - Cached Data','err']};const b=$('syncBadge');b.textContent=map[st][0];b.className='badge '+map[st][1]}
+async function loadBookings(){
+ if(S.settings.url){
+  try{const j=await gsGet('list');S.bookings=j.bookings||[];LS.s('mbb_bookings',S.bookings);setStatus('sheet')}
+  catch(e){setStatus('err');toast('Google Sheet සම්බන්ධ විය නොහැක - සුරැකි දත්ත පෙන්වයි')}
+ }else setStatus('local');
+ renderAll();
+}
+async function testConn(silent){
+ if(!S.settings.url){setStatus('local');if(!silent)toast('කරුණාකර Web App URL එක සුරකින්න');return}
+ try{const j=await gsGet('test');S.settings.sheetUrl=j.sheetUrl||'';LS.s('mbb_settings',S.settings);$('openSheetBtn').disabled=!S.settings.sheetUrl;setStatus('sheet');if(!silent)toast('සම්බන්ධතාවය සාර්ථකයි ✅')}
+ catch(e){setStatus('err');if(!silent)toast('සම්බන්ධ විය නොහැක. Deployment සැකසුම් පරීක්ෂා කරන්න')}
+}
+async function saveSync(){
+ const url=$('gsUrl').value.trim();
+ if(url&&!/^https:\/\/script\.google\.com\/macros\/s\/.+\/exec$/.test(url)){toast('වලංගු Apps Script URL එකක් ඇතුළත් කරන්න (…/exec)');return}
+ S.settings.url=url;S.settings.wa='94701415828';LS.s('mbb_settings',S.settings);
+ busy(true);await testConn(true);await loadBookings();busy(false);toast('සුරකින ලදී ✅');
+}
+function openSheet(){if(S.settings.sheetUrl)window.open(S.settings.sheetUrl,'_blank')}
+function refreshAll(){loadBookings().then(()=>toast('දත්ත යාවත්කාලීන විය ✅'))}
+
+/* ---------- Status changes ---------- */
+async function changeStatus(id,status){
+ const b=S.bookings.find(x=>x.id===id);if(!b)return null;
+ b.status=status;LS.s('mbb_bookings',S.bookings);
+ try{await gsSave({action:status==='cancelled'?'delete':'confirm',id})}catch(e){b.unsynced=true;toast('Sheet යාවත්කාලීන අසාර්ථකයි - ප්‍රාදේශීයව සුරකින ලදී')}
+ return b;
+}
+async function confirmBk(id){
+ busy(true);const b=await changeStatus(id,'confirmed');busy(false);if(!b)return;
+ renderAll();
+ showWa('adminWa',waUrl(custNum(b.phone),confirmMsg(b)),'📲 ගනුදෙනුකරුට තහවුරු පණිවිඩය WhatsApp මගින් යවන්න');
+ toast('තහවුරු කරන ලදී ✅');
+}
+async function delBk(id){
+ if(!confirm('මෙම වෙන්කිරීම අවලංගු කරන්නද?'))return;
+ busy(true);await changeStatus(id,'cancelled');busy(false);renderAll();toast('අවලංගු කරන ලදී');
+}
+function showWa(id,url,label){const a=$(id);a.href=url;a.textContent=label;a.classList.remove('hide')}
+
+/* ---------- Calendar ---------- */
+function moveMonth(k){S.month=new Date(S.month.getFullYear(),S.month.getMonth()+k,1);renderCal()}
+function renderCal(){
+ const m=S.month,y=m.getFullYear(),mo=m.getMonth();
+ $('monthLabel').textContent=y+' · '+SI_M[mo];
+ $('dow').innerHTML=SI_DS.map(d=>`<div class="dow">${d}</div>`).join('');
+ const first=new Date(y,mo,1).getDay(),len=new Date(y,mo+1,0).getDate();
+ let h='';for(let i=0;i<first;i++)h+='<div class="day empty"></div>';
+ for(let d=1;d<=len;d++){
+  const ds=y+'-'+pad(mo+1)+'-'+pad(d),n=occ(ds).size;
+  const c=n===0?'green':n>=N?'red':'orange';
+  const txt=n===0?'සියල්ල ඇත':n>=N?'වෙන්කර ඇත':(N-n)+'/'+N+' ඇත';
+  h+=`<button class="day ${c}${ds<today?' past':''}" onclick="openDay('${ds}')"><span class="n">${d}</span><span class="s">${txt}</span></button>`;
+ }
+ $('calGrid').innerHTML=h;
+}
+function openDay(ds){
+ const set=occ(ds),n=set.size,d=pd(ds);
+ const st=n>=N?'සම්පූර්ණයෙන්ම වෙන්කර ඇත':'ඉතිරිව ඇති කාමර ගණන: '+(N-n)+'/'+N;
+ const col=n>=N?'var(--red)':n>0?'var(--orange)':'var(--green)';
+ const bg=n>=N?'#fde0df':n>0?'#fff3cd':'#d7f3e1';
+ let chips='';for(let i=1;i<=N;i++)chips+=`<span class="chip ${set.has(i)?'b':'a'}">කාමරය ${pad(i)} - ${set.has(i)?'වෙන්ව ඇත':'ඉතිරිය'}</span>`;
+ const wa=S.settings.wa;
+ $('dayBody').innerHTML=`<h2>${ds} · ${SI_DF[d.getDay()]}</h2>
+  <div class="stat" style="background:${bg};color:${col}">${st}</div>
+  <div style="margin:10px 0">${chips}</div>
+  <div style="background:#e8f4fb;border-radius:10px;padding:12px"><b>වෙන්කරවා ගැනීම සඳහා අමතන්න</b><br>📞 ${wa?'+'+wa:'නිලධාරියා අමතන්න'}
+  ${wa?`<div style="margin-top:8px"><a class="btn sm wa" target="_blank" rel="noopener" href="${waUrl(wa,'කාර්යාලය වෙත: '+ds+' දිනය සඳහා බංගලා වෙන්කිරීමක් ගැනීමට අවශ්‍යයි.')}">WhatsApp</a></div>`:''}</div>`;
+ $('dayM').classList.add('show');
+}
+
+/* ---------- Photos ---------- */
+function lightbox(k,j){const ph=S.photos[k]||[];$('lbImg').src=ph[j];$('lbCap').textContent=lbl(k)+' · '+(j+1)+'/'+ph.length;$('lb').classList.add('show')}
+function shrink(file){return new Promise((res,rej)=>{const r=new FileReader();r.onerror=rej;r.onload=()=>{const im=new Image();im.onerror=rej;im.onload=()=>{const k=Math.min(1,900/im.width);const c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);res(c.toDataURL('image/jpeg',0.72))};im.src=r.result};r.readAsDataURL(file)})}
+async function addPhotos(k,inp){
+ const cur=S.photos[k]||[],room=MAXPH-cur.length,files=[...inp.files].slice(0,room);
+ if(inp.files.length>room)toast(`උපරිම ${MAXPH} පින්තූර පමණි. ${room} පමණක් එකතු වේ`);
+ busy(true);
+ try{for(const f of files)cur.push(await shrink(f))}catch(e){toast('පින්තූරයක් කියවීම අසාර්ථකයි')}
+ S.photos[k]=cur;
+ if(!LS.s('mbb_photos',S.photos))toast('ගබඩාව පිරී ඇත - පින්තූර ප්‍රමාණය අඩු කරන්න');
+ busy(false);inp.value='';renderAll();
+}
+function delPhoto(k,j){if(!confirm('මෙම පින්තූරය ඉවත් කරන්නද?'))return;S.photos[k].splice(j,1);LS.s('mbb_photos',S.photos);renderAll()}
+function photoRow(k){const ph=S.photos[k]||[];
+ return `<div class="field" style="border-bottom:1px solid var(--line);padding-bottom:10px"><div class="rhead" style="margin-top:0"><span>${lbl(k)} · ${ph.length}/${MAXPH}</span>${ph.length<MAXPH?`<label class="btn sm" style="margin:0;color:#fff">+ පින්තූර එකතු කරන්න<input type="file" accept="image/*" multiple hidden onchange="addPhotos('${k}',this)"></label>`:'<small>උපරිම ගණන</small>'}</div>
+ <div class="thumbs">${ph.map((p,j)=>`<div class="thumbwrap"><img src="${p}" alt="" onclick="lightbox('${k}',${j})"><button onclick="delPhoto('${k}',${j})">×</button></div>`).join('')}</div></div>`}
+function renderPhotoAdmin(){$('photoAdmin').innerHTML=['full',...Array.from({length:N},(_,i)=>i+1)].map(photoRow).join('')}
+function imgBlock(k){
+ const ph=S.photos[k]||[];
+ if(!ph.length)return '<div class="noimg">ඡායාරූප ඉක්මනින්</div>';
+ return `<div class="rimg"><img src="${ph[0]}" alt="" onclick="lightbox('${k}',0)">${ph.slice(1).map((p,j)=>`<img class="mini" src="${p}" alt="" onclick="lightbox('${k}',${j+1})">`).join('')}</div>`;
+}
+
+/* ---------- Room selection (photos + ticks + prices) ---------- */
+function formVals(){return{start:$('fDate').value,days:parseInt($('fDays').value,10)||0,name:$('fName').value.trim(),nic:$('fNic').value.trim(),phone:$('fPhone').value.trim(),addr:$('fAddr').value.trim()}}
+function renderRooms(){
+ const f=formVals(),can=!!f.start&&f.days>0,bk=can?rangeOcc(f.start,f.days):new Set();
+ if(S.full&&bk.size){S.full=false;S.sel={};toast('තෝරාගත් දින සඳහා කාමර වෙන්ව ඇත - මුළු බංගලාව ඉවත් කරන ලදී')}
+ bk.forEach(no=>{delete S.sel[no]});
+ let h=Array.from({length:N},(_,i)=>{const no=i+1,isB=bk.has(no),sel=S.sel[no]!==undefined,ac=!!S.sel[no];
+  const dis=!can||isB||S.full;
+  return `<div class="rcard${sel?' sel':''}${isB?' bk':''}">${imgBlock(no)}
+   <div class="rhead"><label class="tick"><input type="checkbox" ${sel?'checked':''} ${dis&&!sel?'disabled':''} onchange="toggleRoom(${no})"> ${lbl(no)}</label><small>${!can?'දිනය තෝරන්න':isB?'🔴 වෙන්ව ඇත':'🟢 ලබාගත හැක'}</small></div>
+   <label class="sw"><input type="checkbox" ${ac?'checked':''} ${sel&&!S.full?'':'disabled'} onchange="setAC(${no},this.checked)"> A/C (Rs.4,000) &nbsp;|&nbsp; Non-A/C (Rs.3,000)</label></div>`}).join('');
+ const fullDis=!can||bk.size>0;
+ h+=`<div class="rcard${S.full?' sel':''}${fullDis&&!S.full?' bk':''}">${imgBlock('full')}
+  <div class="rhead"><label class="tick"><input type="checkbox" ${S.full?'checked':''} ${fullDis&&!S.full?'disabled':''} onchange="toggleFull(this.checked)"> සම්පූර්ණ බංගලාව</label><small>Rs. 30,000 / දින</small></div>
+  <small style="color:var(--mut)">කාමර 8 + මුළුතැන්ගෙය</small></div>`;
+ $('roomGrid').innerHTML=h;
+ bill();
+}
+function toggleRoom(no){
+ const f=formVals();
+ if(!f.start||f.days<1){toast('පළමුව දිනය සහ දින ගණන තෝරන්න');renderRooms();return}
+ if(rangeOcc(f.start,f.days).has(no)){toast('මෙම කාමරය එම දින සඳහා දැනටමත් වෙන්ව ඇත');renderRooms();return}
+ if(S.sel[no]!==undefined)delete S.sel[no];else S.sel[no]=false;
+ renderRooms();
+}
+function setAC(no,v){S.sel[no]=v;renderRooms()}
+function toggleFull(on){
+ const f=formVals();
+ if(on){
+  if(!f.start||f.days<1){toast('පළමුව දිනය සහ දින ගණන තෝරන්න');renderRooms();return}
+  if(rangeOcc(f.start,f.days).size>0){toast('කාමර සමහරක් වෙන්ව ඇත - මුළු බංගලාව වෙන් කළ නොහැක');renderRooms();return}
+  S.full=true;S.sel={};
+ }else{S.full=false;S.sel={}}
+ renderRooms();
+}
+function calc(){
+ const days=Math.max(formVals().days||0,0);
+ if(S.full)return{total:RATE.full*days,days,list:[],per:RATE.full};
+ const list=Object.entries(S.sel);
+ const per=list.reduce((a,[,ac])=>a+(ac?RATE.ac:RATE.nonac),0);
+ return{total:per*days,days,list,per};
+}
+function bill(){
+ const c=calc();let h;
+ if(S.full)h='සම්පූර්ණ බංගලාව (කාමර 8 + මුළුතැන්ගෙය): '+money(RATE.full)+' × '+c.days+' දින';
+ else if(!c.list.length)h='කාමර තෝරා නැත';
+ else{
+  h=c.list.map(([no,ac])=>`කාමරය ${pad(no)} (${ac?'A/C '+money(RATE.ac):'Non-A/C '+money(RATE.nonac)})`).join('<br>')+`<br>කාමර ගාස්තු එකතුව: ${money(c.per)} × ${c.days} දින`;
+  if(c.list.length===N)h+=`<br><small>💡 සියලු කාමර තෝරා ඇත. මුළු බංගලා ගාස්තුව (${money(RATE.full)}/දින) වඩා ලාභදායී විය හැක.</small>`;
+ }
+ $('billBox').innerHTML=h+`<div class="tot">මුළු මුදල (Total): ${money(c.total)}</div>`;
+}
+function proceed(){
+ const f=formVals();
+ if(!f.start||f.days<1){toast('දිනය සහ දින ගණන තෝරන්න');return}
+ if(!S.full&&!Object.keys(S.sel).length){toast('කාමර හෝ සම්පූර්ණ බංගලාව තෝරන්න');return}
+ $('detailsCard').classList.remove('hide');
+ $('detTitle').textContent=S.admin?'📝 Admin - ගනුදෙනුකරුගේ විස්තර':'📝 ඔබගේ විස්තර';
+ $('submitBtn').textContent=S.admin?'බුකින් එක තහවුරු කර සුරකින්න (Confirm & Save)':'බුකින් එක තහවුරු කර නිලධාරියාට WhatsApp යවන්න';
+ $('waLink').classList.add('hide');
+ $('detailsCard').scrollIntoView({behavior:'smooth'});
+}
+
+/* ---------- Booking submit ---------- */
+function validate(){
+ const f=formVals(),errs=[],sel=Object.keys(S.sel);
+ if(f.name.length<3)errs.push('නම');
+ if(!/^(\d{9}[VvXx]|\d{12})$/.test(f.nic))errs.push('ජා.හැ.අංකය (උදා: 901234567V)');
+ if(!/^(0\d{9}|94\d{9})$/.test(f.phone.replace(/[\s-]/g,'')))errs.push('දුරකථන අංකය');
+ if(f.addr.length<5)errs.push('ලිපිනය');
+ if(!f.start||f.start<today)errs.push('වලංගු පැමිණෙන දිනය');
+ if(!(f.days>=1&&f.days<=60))errs.push('දින ගණන (1-60)');
+ if(!S.full&&!sel.length)errs.push('කාමර තේරීම');
+ if(errs.length){toast('නිවැරදි කරන්න: '+errs.join(', '));return null}
+ const clash=rangeOcc(f.start,f.days);
+ if(S.full?clash.size>0:sel.some(no=>clash.has(+no))){toast('තෝරාගත් කාමර/දින දැනටමත් වෙන්ව ඇත');renderRooms();return null}
+ return f;
+}
+function receipt(b){
+ const end=addD(b.start,b.days-1);
+ const r=b.rooms.map(x=>pad(x.no)+(x.ac?' (A/C)':' (Non-A/C)')).join(', ');
+ return `🏛 මඩුල්ල ප්‍රාදේශීය සභාව - සංචාරක නිවාඩු නිකේතනය\n\nබුකින් ID: ${b.id}\nනම: ${b.name}\nජා.හැ.අංකය: ${b.nic}\nදුරකථන: ${b.phone}\nලිපිනය: ${b.addr}\nපැමිණෙන දිනය: ${b.start}\nඅවසන් දිනය: ${end}\nදින ගණන: ${b.days}\nකාමර: ${b.full?'මුළු බංගලාව (කාමර 8 + මුළුතැන්ගෙය)':r}\nමුළු මුදල: ${money(b.total)}`;
+}
+function confirmMsg(b){
+ return `✅ ඔබගේ බුකින් එක සාර්ථකයි!\n\nබුකින් ID: ${b.id}\nදිනය: ${b.start} (${b.days} දින)\nකාමර: ${b.full?'මුළු බංගලාව':b.rooms.map(r=>pad(r.no)).join(', ')}\nමුළු මුදල: ${money(b.total)}\n\n💰 මුදල් ගෙවීම සඳහා කරුණාකර කාර්යාලයට පැමිණෙන්න.\nස්තූතියි - මඩුල්ල ප්‍රාදේශීය සභාව`;
+}
+async function submitBooking(){
+ const f=validate();if(!f)return;
+ const c=calc();
+ const rooms=S.full?Array.from({length:N},(_,i)=>({no:i+1,ac:false})):Object.entries(S.sel).map(([no,ac])=>({no:+no,ac})).sort((a,b)=>a.no-b.no);
+ const b={id:'MB'+Date.now().toString(36).toUpperCase(),created:new Date().toISOString(),name:f.name,nic:f.nic,phone:f.phone,addr:f.addr,start:f.start,days:f.days,full:S.full,rooms,total:c.total,status:S.admin?'confirmed':'pending',unsynced:false};
+ const w=S.admin?null:window.open('about:blank','_blank');
+ $('submitBtn').disabled=true;busy(true);
+ try{await gsSave({action:'add',booking:b})}catch(e){b.unsynced=true;toast('Google Sheet වෙත යැවීම අසාර්ථකයි - ප්‍රාදේශීයව සුරකින ලදී')}
+ S.bookings.push(b);LS.s('mbb_bookings',S.bookings);
+ busy(false);$('submitBtn').disabled=false;
+ if(S.admin){
+  showWa('adminWa',waUrl(custNum(b.phone),confirmMsg(b)),'📲 ගනුදෙනුකරුට තහවුරු පණිවිඩය WhatsApp මගින් යවන්න');
+  toast('බුකින් එක තහවුරු කර සුරකින ලදී ✅');
+ }else{
+  const url=waUrl((S.settings.wa||'').replace(/\D/g,''),'📥 නව වෙන්කිරීම් ඉල්ලීමක්\n\n'+receipt(b));
+  if(w)w.location.href=url;
+  showWa('waLink',url,'📲 නිලධාරියාට WhatsApp මගින් ඉල්ලීම යවන්න');
+  toast('ඉල්ලීම සුරකින ලදී. නිලධාරියා තහවුරු කළ පසු ඔබට පණිවිඩයක් ලැබේ');
+ }
+ resetForm();renderAll();
+}
+function resetForm(){
+ ['fName','fNic','fPhone','fAddr','fDate'].forEach(i=>$(i).value='');
+ $('fDays').value=1;S.sel={};S.full=false;
+ $('detailsCard').classList.add('hide');
+}
+
+/* ---------- Admin ---------- */
+function applyRole(){
+ $('loginBtn').textContent=S.admin?'ඉවත් වන්න (Logout)':'නිලධාරී පිවිසුම (Admin Login)';
+ $('adminPanel').classList.toggle('hide',!S.admin);
+ if(S.admin){$('gsUrl').value=S.settings.url||'';$('waNum').value=S.settings.wa||'';$('openSheetBtn').disabled=!S.settings.sheetUrl}
+}
+function toggleAuth(){S.admin?logout():openLogin()}
+function openLogin(){$('lgErr').textContent='';$('lgPass').value='';$('login').classList.add('show');setTimeout(()=>$('lgUser').focus(),50)}
+function doLogin(){
+ if($('lgUser').value.trim()===ADMIN_USER&&$('lgPass').value===ADMIN_PASS){
+  S.admin=true;closeM('login');renderAll();$('adminPanel').scrollIntoView({behavior:'smooth'});
+ }else $('lgErr').textContent='Username හෝ Password වැරදියි';
+}
+function logout(){S.admin=false;renderAll();window.scrollTo({top:0,behavior:'smooth'})}
+function renderTable(){
+ const pendN=S.bookings.filter(b=>b.status==='pending').length;
+ $('pendNote').textContent=pendN?`⏳ තහවුරු කිරීම බලාපොරොත්තුවෙන් ඉල්ලීම්: ${pendN}`:'නව ඉල්ලීම් නැත';
+ const rows=S.bookings.slice().sort((a,b)=>(a.status==='pending'?0:1)-(b.status==='pending'?0:1)||String(b.start).localeCompare(String(a.start)));
+ $('bkBody').innerHTML=rows.length?rows.map(b=>{
+  const st=b.status,end=addD(b.start,b.days-1);
+  const rm=b.full?'Full Bungalow':b.rooms.map(r=>pad(r.no)+(r.ac?' (A/C)':'')).join(', ');
+  const badge={pending:'<span class="badge">⏳ බලාපොරොත්තුවෙන්</span>',confirmed:'<span class="badge ok">✅ තහවුරු</span>',cancelled:'<span class="badge err">❌ අවලංගු</span>'}[st]+(b.unsynced?' ⚠️':'');
+  const acts=(st==='pending'?`<button class="btn sm" onclick="confirmBk('${esc(b.id)}')">✅ Confirm</button> `:'')+(st!=='cancelled'?`<button class="btn danger sm" onclick="delBk('${esc(b.id)}')">Cancel</button>`:'');
+  return `<tr class="${st==='pending'?'pend':''}" style="${st==='cancelled'?'opacity:.45;text-decoration:line-through':''}"><td>${esc(b.id)}</td><td>${esc(b.name)}</td><td>${esc(b.nic)}</td><td>${esc(b.phone)}</td><td>${esc(b.addr||'')}</td><td>${b.start} → ${end} (${b.days})</td><td>${rm}</td><td>${money(b.total)}</td><td>${badge}</td><td>${acts}</td></tr>`;
+ }).join(''):'<tr><td colspan="10">වෙන්කිරීම් නැත</td></tr>';
+}
+
+/* ---------- Render & init ---------- */
+function renderAll(){
+ renderCal();renderRooms();applyRole();
+ if(S.admin){renderPhotoAdmin();renderTable()}
+}
+document.querySelectorAll('.overlay').forEach(o=>o.addEventListener('click',e=>{if(e.target===o)o.classList.remove('show')}));
+(function init(){
+ $('fDate').min=today;S.settings.wa='94701415828';LS.s('mbb_settings',S.settings);
+ renderAll();
+ loadBookings().then(()=>{if(S.settings.url)testConn(true)});
+})();
+</script>
+</body>
+</html>
